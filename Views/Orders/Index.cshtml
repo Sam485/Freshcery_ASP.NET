@@ -1,0 +1,68 @@
+﻿@model List<Order>
+@{
+    int count = 0;
+    ViewBag.Title = "Orders";
+}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-4 d-inline">Orders</h5>
+                <a href="export.php" class="btn btn-primary mb-4 text-center float-right">Export</a>
+                <table class="table table-responsive-lg table-striped" id="myTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Order ID</th>
+                            <th scope="col">name</th>
+                            <th scope="col">email</th>
+                            <th scope="col">country</th>
+                            <th scope="col">status</th>
+                            <th scope="col">price in USD</th>
+                            <th scope="col">date</th>
+                            <th scope="col">update</th>
+                            <th scope="col">details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var irem in Model)
+                        {
+                            <tr>
+                                <th scope="row">@(count++)</th>
+                                <td>@irem.Id</td>
+                                <td>@irem.Name</td>
+                                <td>@irem.Email</td>
+                                <td>@irem.Country</td>
+                                <td>@irem.Status</td>
+                                <td>@irem.Price</td>
+                                <td>@irem.CreatedAt</td>
+                                <td>
+                                    <a asp-controller="Orders" asp-action="Update" asp-route-id="@irem.Id" class="btn btn-warning text-white mb-4 text-center">update</a>
+                                </td>
+                                <td>
+                                    <a asp-controller="Orders" asp-action="Details" asp-route-id="@irem.Id" class="btn btn-info text-white mb-4 text-center">details</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $('#myTable').DataTable();
+            var message = '@(TempData["Message"] as string)';
+            if (message != null) {
+                bootbox.alert({
+                    message: message,
+                    size: 'small'
+                });
+            }
+        });
+    </script>
+}
+

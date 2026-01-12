@@ -1,0 +1,85 @@
+﻿@model Freshcery.ViewModel.CPViewModel
+<div class="row">
+        <div class="col">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title mb-5 d-inline">Create Products</h5>
+              <form method="POST" enctype="multipart/form-data">
+                <!-- Email input -->
+                <div class="form-outline mb-4 mt-4">
+                  <label>Title</label>
+                  <input type="text" name="product.title" asp-for="product.Title" id="form2Example1" class="form-control" placeholder="title" required />
+                </div>
+
+                <div class="form-outline mb-4 mt-4">
+                    <label>Price</label>
+                    <input type="number" name="product.price" asp-for="product.Price" id="form2Example1" class="form-control" placeholder="price" required />
+                </div>
+                
+                <div class="form-outline mb-4 mt-4">
+                    <label>Discount</label>
+                    <input type="number" name="product.discount" asp-for="product.Discount" id="form2Example1" class="form-control" placeholder="discount %" required />
+                </div>
+                
+                <div class="form-outline mb-4 mt-4">
+                    <label>Quantity</label>
+                    <input type="number" name="product.quantity" asp-for="product.Quantity" id="form2Example1" class="form-control" placeholder="quantity" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleFormControlTextarea1">Description</label>
+                    <textarea name="product.description" placeholder="description" asp-for="product.Description" class="form-control" id="exampleFormControlTextarea1" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleFormControlSelect1">Select Category</label>
+                    <select name="product.categoryid" asp-for="product.CategoryId" class="form-control" id="exampleFormControlSelect1" required>
+                      <option value=1>--select category--</option>
+                            @foreach(var item in Model.categories)
+                            {
+                                <option value="@item.Id">@(item.Id +"."+item.Name)</option>
+
+                            }
+                    </select>
+                </div>
+
+                    <!-- Expiration Date -->
+                    <div class="form-group">
+                        <label for="exp_date">Expiration Date</label>
+                        <select name="product.expdate" asp-for="product.ExpDate" class="form-control" id="exp_date" required>
+                            <option value="@DateTime.Now.Year">-- Select year --</option>
+                            @for(int i = DateTime.Now.Year; i <= DateTime.Now.Year + 3; i++)
+                            {
+                                <option value="@i">@i</option>
+
+                            }
+
+                        </select>
+                    </div>
+
+                <div class="form-outline mb-4 mt-4">
+                    <label>Image</label>
+                    <input type="file" name="image" id="form2Example1" class="form-control" placeholder="image" required />
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" name="submit" class="btn btn-primary  mb-4 text-center">create</button>
+                <a class="btn btn-danger mb-4 text-center" asp-controller="Products" asp-action="Index">Cancel</a>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            var message = '@(TempData["Message"] as string)';
+            if (message != null) {
+                bootbox.alert({
+                    message: message,
+                    size: 'small'
+                });
+            }
+        });
+    </script>
+}

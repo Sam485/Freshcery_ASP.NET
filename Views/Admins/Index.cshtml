@@ -1,0 +1,86 @@
+﻿@model List<Admin>
+@{
+    var pos = Context.Session.GetString("position");
+    var id = Context.Session.GetString("admin_id");
+    int conid = 0;
+    if(id != null)
+    {
+       conid = int.Parse(id);
+    }
+}
+@{
+    ViewBag.title = "Admins";
+}
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-4 d-inline">Admins</h5>
+                    <?php if($_SESSION["position"]=="IT"):?>
+                    <a asp-controller="Admins" asp-action="Create" class="btn btn-primary mb-4 text-center float-right">Create Admins</a>
+                    <?php endif;?>
+                    <table class="table table-responsive-sm table-striped" id="myTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Admin ID</th>
+                                <th scope="col">username</th>
+                                <th scope="col">email</th>
+                                <th scope="col">position</th>
+                                @if (pos == "IT")
+                                {
+                                    <th scope="col">status</th>
+                                    <th scope="col">update</th>
+                                }
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach(var item in Model)
+                            {
+                                <tr>
+                                    <th scope="row">@item.Id</th>
+                                    <td>@item.Adminname</td>
+                                    <td>@item.Email</td>
+                                    <td>@item.Position</td>
+                                    @if (pos == "IT" & conid == item.Id)
+                                    {
+                                        <td><button class="btn btn-success  text-center " disabled>Enabled</button></td>
+                                    }else if(pos=="IT"){
+                                        if(item.Status == 1)
+                                        {
+                                            <td><a asp-controller="Admins" asp-action="Status" asp-route-id="@item.Id" class="btn btn-success  text-center ">Enabled</a></td>
+                                            <td><a asp-controller="Admins" asp-action="Update" asp-route-id="@item.Id" class="btn btn-warning text-center">update</a></td>
+
+                                        }
+                                        else
+                                        {
+                                            <td><a asp-controller="Admins" asp-action="Status" asp-route-id="@item.Id" class="btn btn-danger  text-center ">Disabled</a></td>
+                                            <td><a asp-controller="Admins" asp-action="Update" asp-route-id="@item.Id" class="btn btn-warning text-center">update</a></td>
+
+                                        }
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#myTable').DataTable();
+            var message = '@(TempData["Message"] as string)';
+            if (message != null) {
+                bootbox.alert({
+                    message: message,
+                    size: 'small'
+                });
+            }
+        });
+    </script>
+}

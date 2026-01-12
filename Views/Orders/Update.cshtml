@@ -1,0 +1,30 @@
+﻿@model Order
+@{
+    ViewBag.Title = "Update Order";
+}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-5 d-inline">Update Orders Status</h5>
+                <form method="POST">
+
+                    <div class="form-group mt-5">
+                        <select name="status" class="form-control" id="exampleFormControlSelect1">
+                            <option asp-for="@Model.Status">@Model.Status</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" name="submit" class="btn btn-success  mb-4 text-center mt-5">Update</button>
+
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

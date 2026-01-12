@@ -1,0 +1,72 @@
+﻿@model List<Product>
+@{
+    ViewBag.title = "Product";
+    int count = 0;
+}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-4 d-inline">Products</h5>
+                <a asp-controller="Products" asp-action="Create" class="btn btn-primary mb-4 text-center float-right">Create Products</a>
+
+                <table class="table table-responsive-md table-striped" id="myTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">product</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">price in USD</th>
+                            <th scope="col">discount %</th>
+                            <th scope="col">quantity</th>
+                            <th scope="col">expiration date</th>
+                            <th scope="col">status</th>
+                            <th scope="col">Update</th>
+                            <th scope="col">Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var item in Model)
+                        {
+                            <tr>
+                                <th scope="row">@(count++)</th>
+                                <td>@item.Title</td>
+                                <td>@item.Category.Name</td>
+                                <td>@item.Price</td>
+                                <td>@item.Discount</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.ExpDate</td>
+                                @if (item.Status == 0)
+                                {
+                                    <td><a asp-controller="Products" asp-action="Status" asp-route-id="@item.Id" class="btn btn-danger  text-center " id="status">Unavailable</a></td>
+
+                                }
+                                else
+                                {
+                                    <td><a asp-controller="Products" asp-action="Status" asp-route-id="@item.Id" class="btn btn-success  text-center " id="status">Available</a></td>
+
+                                }
+                                <td><a asp-controller="Products" asp-action="Update" asp-route-id="@item.Id" class="btn btn-warning  text-center ">update</a></td>
+                                <td><a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" class="btn btn-info text-center">Details</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $('#myTable').DataTable();
+            var message = '@(TempData["Message"] as string)';
+            if (message != null) {
+                bootbox.alert({
+                    message: message,
+                    size: 'small'
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,122 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.WebPages" Version="3.3.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\lib\css\theme.css" />
+    <None Include="wwwroot\lib\css\theme.css.map" />
+    <None Include="wwwroot\lib\fonts\font-awesome\font-awesome.css" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-brands-400.eot" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-brands-400.svg" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-brands-400.ttf" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-brands-400.woff" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-brands-400.woff2" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-regular-400.eot" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-regular-400.svg" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-regular-400.ttf" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-regular-400.woff" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-regular-400.woff2" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-solid-900.eot" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-solid-900.svg" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-solid-900.ttf" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-solid-900.woff" />
+    <None Include="wwwroot\lib\fonts\font-awesome\webfonts\fa-solid-900.woff2" />
+    <None Include="wwwroot\lib\fonts\sb-bistro\sb-bistro.css" />
+    <None Include="wwwroot\lib\fonts\sb-bistro\sb-bistro.eot" />
+    <None Include="wwwroot\lib\fonts\sb-bistro\sb-bistro.svg" />
+    <None Include="wwwroot\lib\fonts\sb-bistro\sb-bistro.ttf" />
+    <None Include="wwwroot\lib\fonts\sb-bistro\sb-bistro.woff" />
+    <None Include="wwwroot\lib\img\bg-header.jpg" />
+    <None Include="wwwroot\lib\img\logo\avatar-alt.jpg" />
+    <None Include="wwwroot\lib\img\logo\avatar.jpg" />
+    <None Include="wwwroot\lib\img\logo\logo-white.png" />
+    <None Include="wwwroot\lib\img\logo\logo.png" />
+    <None Include="wwwroot\lib\img\logo\user.png" />
+    <None Include="wwwroot\lib\img\mockup.png" />
+    <None Include="wwwroot\lib\img\package.jpg" />
+    <None Include="wwwroot\lib\img\playstore.png" />
+    <None Include="wwwroot\lib\img\sponsor.jpg" />
+    <None Include="wwwroot\lib\category\fish.jpg" />
+    <None Include="wwwroot\lib\category\frozen.jpg" />
+    <None Include="wwwroot\lib\category\fruits.jpg" />
+    <None Include="wwwroot\lib\category\meats.jpg" />
+    <None Include="wwwroot\lib\category\vegetables.jpg" />
+    <None Include="wwwroot\lib\js\jquery-migrate.js" />
+    <None Include="wwwroot\lib\js\jquery.js" />
+    <None Include="wwwroot\lib\js\theme.js" />
+    <None Include="wwwroot\lib\media\explore.mp4" />
+    <None Include="wwwroot\lib\media\explore.webm" />
+    <None Include="wwwroot\lib\packages\bootstrap-touchspin\bootstrap-touchspin.css" />
+    <None Include="wwwroot\lib\packages\bootstrap-touchspin\bootstrap-touchspin.js" />
+    <None Include="wwwroot\lib\packages\bootstrap\bootstrap.css" />
+    <None Include="wwwroot\lib\packages\bootstrap\bootstrap.css.map" />
+    <None Include="wwwroot\lib\packages\bootstrap\bootstrap.js" />
+    <None Include="wwwroot\lib\packages\bootstrap\bootstrap.js.map" />
+    <None Include="wwwroot\lib\packages\bootstrap\libraries\popper.js" />
+    <None Include="wwwroot\lib\packages\cloudzoom\ajax-loader.gif" />
+    <None Include="wwwroot\lib\packages\cloudzoom\cloudzoom.css" />
+    <None Include="wwwroot\lib\packages\cloudzoom\cloudzoom.js" />
+    <None Include="wwwroot\lib\packages\o2system-ui\o2system-ui.css" />
+    <None Include="wwwroot\lib\packages\o2system-ui\o2system-ui.css.map" />
+    <None Include="wwwroot\lib\packages\o2system-ui\o2system-ui.js" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui.css" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui.css.map" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_accordion.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_badge.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_breadcrumbs.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_button.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_card.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_color.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_global.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_jumbotron.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_nav.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_offline.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_pace.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_pricing.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_tab.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_timeline.scss" />
+    <None Include="wwwroot\lib\packages\o2system-ui\scss\o2system-ui\_utilities.scss" />
+    <None Include="wwwroot\lib\packages\owl-carousel\img\ajax-loader.gif" />
+    <None Include="wwwroot\lib\packages\owl-carousel\img\owl-video-play.png" />
+    <None Include="wwwroot\lib\packages\owl-carousel\owl-carousel.css" />
+    <None Include="wwwroot\lib\packages\owl-carousel\owl-carousel.js" />
+    <None Include="wwwroot\lib\packages\thumbelina\thumbelina.css" />
+    <None Include="wwwroot\lib\packages\thumbelina\thumbelina.js" />
+    <None Include="wwwroot\lib\sass\theme.css" />
+    <None Include="wwwroot\lib\sass\theme.css.map" />
+    <None Include="wwwroot\lib\sass\theme.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_color.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_footer.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_global.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_header.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_landing.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_login.scss" />
+    <None Include="wwwroot\lib\sass\_partials\_shop.scss" />
+  </ItemGroup>
+
+</Project>

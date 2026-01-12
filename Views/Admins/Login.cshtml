@@ -1,0 +1,42 @@
+﻿@{
+    ViewBag.title = "Login Admins";
+}
+<div class="container-fluid vh-100">
+    <div class="row h-100 mt-5">
+        <div class="col d-flex justify-content-center align-items-center text-center">
+            <div class="card w-50">
+                <div class="card-body">
+                    <h5 class="card-title mt-5">Login</h5>
+                    <form method="POST" class="p-auto">
+                        <!-- Email input -->
+                        <div class="form-outline mb-4">
+                            <input type="email" name="email" id="form2Example1" class="form-control" placeholder="Email" />
+                        </div>
+
+                        <!-- Password input -->
+                        <div class="form-outline mb-4">
+                            <input type="password" name="password" id="form2Example2" placeholder="Password" class="form-control" />
+                        </div>
+
+                        <!-- Submit button -->
+                        <button type="submit" name="submit" class="btn btn-primary mb-4 text-center">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $(document).ready(function(){
+            //Check if there's a Message
+            var message = '@(TempData["Message"] as string)';
+            if(message){
+                bootbox.alert({
+                    message:Message
+                })
+            }
+        })
+    </script>
+}
+

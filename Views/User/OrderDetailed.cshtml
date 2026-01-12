@@ -1,0 +1,98 @@
+﻿@model Freshcery.ViewModel.OrderdetailViewModel
+@{
+    ViewBag.title = "Order Details";
+}
+<div id="page-content" class="page-content">
+    <div class="banner">
+        <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('https://localhost:7077/lib/img/bg-header.jpg');">
+            <div class="container">
+                <h1 class="pt-5">
+                    Order Details
+                </h1>
+                <p class="lead">
+                    Detailed information about your order.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section id="checkout" class="pb-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Order #@Model.order.Id</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Qty</th>
+                                            <th>Discount</th>
+                                            <th>Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            @foreach (var item in Model.orderDetails)
+                                            {
+                                                <tr>
+                                                    <td>@item.Product.Title</td>
+                                                    <td>@item.Price</td>
+                                                    <td>@item.Quantity</td>
+                                                    <td>@item.Discount %</td>
+                                                    <td>@item.SubTotal</td>
+                                                </tr>
+                                            }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-6">Order Date:</dt>
+                                <dd class="col-sm-6">@Model.order.CreatedAt.ToString("dd/MM/yyyy")</dd>
+
+                                <dt class="col-sm-6">Order Status:</dt>
+                                <dd class="col-sm-6">
+                                    <span class="badge badge">
+                                        @Model.order.Status
+                                    </span>
+                                </dd>
+
+                                <dt class="col-sm-6">Subtotal:</dt>
+                                <dd class="col-sm-6">$@Model.CalculateSubTotal(Model.order.Price).ToString()</dd>
+
+                                <dt class="col-sm-6">Shipping Fee:</dt>
+                                <dd class="col-sm-6">$20</dd>
+
+                                <dt class="col-sm-6 text-success">Total:</dt>
+                                <dd class="col-sm-6 text-success">$@Model.order.Price</dd>
+                            </dl>
+
+                            <h6 class="mt-4">Shipping Address</h6>
+                            <address>
+                                @Model.order.Name<br>
+                                @Model.order.Address<br>
+                                @Model.order.PhoneNumber<br>
+                                @Model.order.Email
+                            </address>
+
+                            <a asp-controller="User" asp-action="transaction" class="btn btn-primary btn-block mt-3">Back to Orders</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,79 @@
+﻿@model List<Order>
+@{
+    ViewBag.title = "Transaction";
+}
+<div id="page-content" class="page-content">
+    <div class="banner">
+        <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('https://localhost:7077/lib/img/bg-header.jpg');">
+                <h1 class="pt-5">
+                    Your Transactions
+                </h1>
+                <p class="lead">
+                    Save time and leave the groceries to us.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section id="cart">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="10%">Tran. ID</th>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Detail</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Count > 0)
+                                {
+                                    foreach(var row in Model)
+                                    {
+                                        <tr>
+                                            <td>@row.Id</td>
+                                            <td>
+                                                @row.Name
+                                            </td>
+                                            <td>
+                                                @row.CreatedAt
+                                            </td>
+                                            <td>
+                                                $@row.Price
+                                            </td>
+                                            <td>
+                                                @row.Status
+                                            </td>
+                                            <td>
+                                                <a asp-controller="User" asp-action="OrderDetailed" asp-route-id="@row.Id" class="btn btn-primary">Detail</a>
+                                            </td>
+
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="alert alert-success bg-success text=white text-center">
+                                        There are no transaction here just yet!
+                                    </div>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+</div>

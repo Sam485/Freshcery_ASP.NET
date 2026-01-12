@@ -1,0 +1,196 @@
+﻿@using Microsoft.EntityFrameworkCore
+@model Freshcery.ViewModel.ShopViewModel
+@{
+    ViewBag.Title = "Shop";
+}
+<div id="page-content" class="page-content">
+    <div class="banner">
+        <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('https://localhost:7077/lib/img/bg-header.jpg');">
+            <div class="container">
+                <h1 class="pt-5">
+                    Shopping Page
+                </h1>
+                <p class="lead">
+                    Save time and leave the groceries to us.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="shop-categories owl-carousel mt-5">
+                    @foreach(var category in Model.Categories)
+                    {
+                        <div class="item">
+                            <a href="#@category.Name">
+                                <div class="media d-flex align-items-center justify-content-center">
+                                    <span class="d-flex mr-2"><i class="@category.Icon"></i></span>
+                                    <div class="media-body">
+                                        <h5>@category.Name</h5>
+                                        <p>@category.Description</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="most-wanted">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2 class="title">Most Wanted</h2>
+                    <div class="product-carousel owl-carousel">
+                        @foreach (var product in Model.Products)
+                        {   
+                            <div class="item">
+                                <div class="card card-product">
+                                    <div class="card-ribbon">
+                                        <div class="card-ribbon-container right">
+                                            <span class="ribbon ribbon-primary">SPECIAL</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-badge">
+                                        <div class="card-badge-container left">
+                                            @if (@product.Discount > 0) {
+                                                <span class="badge badge-default">
+                                                    Until @product.ExpDate
+                                                </span>
+                                                <span class="badge badge-primary">
+                                                    @product.Discount% OFF
+                                                </span>
+                                            }
+                                            else{
+                                                <span class="badge badge-default">
+                                                    Until @product.ExpDate
+                                                </span>
+                                            }
+                                        </div>
+                                        <img src="~/lib/product/@product.Image" alt="@product.Title" class="card-img-top">
+                                    </div>
+                                    <div class="card-body">
+                                        <h4 class="card-title">
+                                            <a asp-controller="Product" asp-action="DetailProduct" asp-route-id="@product.Id">@product.Title</a>
+                                        </h4>
+                                        <div class="card-price">
+                                            @if (product.Discount > 0)
+                                            {
+                                                <span class="discount">@product.Price</span>
+                                                <span class="reguler">@Model.CalculateDiscountedPrice(product.Discount,product.Price)</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="reguler">@product.Price $</span>
+
+                                            }
+                                        </div>
+                                        @if (product.Quantity == 0)
+                                        {
+                                            <button class="btn btn-block btn-danger text-white" disabled>
+                                                Out of Stock
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <a asp-controller="Product" asp-action="DetailProduct" asp-route-id="@product.Id" class="btn btn-block btn-primary">
+                                                Add to Cart
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    @foreach(Category category in Model.Categories)
+    {
+        <section id="@category.Name">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2 class="title">@category.Name</h2>
+                        <div class="product-carousel owl-carousel">
+                            @foreach(var product in await Model.GetProductsByCategoryAsync(category.Id))
+                            {
+                                <div class="item">
+                                    <div class="card card-product">
+                                        <div class="card-ribbon">
+                                            <div class="card-ribbon-container right">
+                                                <span class="ribbon ribbon-primary">SPECIAL</span>
+                                            </div>
+                                        </div>
+                                        <div class="card-badge">
+                                            <div class="card-badge-container left">
+                                                <span class="badge badge-default">
+                                                    Until @product.ExpDate
+                                                </span>
+                                                @if (product.Discount > 0)
+                                                {
+                                                    <span class="badge badge-primary">
+                                                        @product.Discount + "% OFF";
+                                                    </span>
+                                                }
+                                            </div>
+                                            <img src="~/lib/product/@product.Image" alt="Card image 2" class="card-img-top">
+                                        </div>
+                                        <div class="card-body">
+                                            <h4 class="card-title">
+                                                <a asp-controller="Product" asp-action="DetailProduct" asp-route-id="@product.Id">@product.Title</a>
+                                            </h4>
+                                            <div class="card-price">
+                                                @if (product.Discount > 0)
+                                                {
+                                                    <span class="discount">@product.Price</span>
+                                                    <span class="reguler">@Model.CalculateDiscountedPrice(product.Discount,product.Price)$</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="reguler">@product.Price $</span>
+                                                }
+                                            </div>
+                                            @if (product.Quantity == 0)
+                                            {
+                                                <button class="btn btn-block btn-danger text-white" disabled>
+                                                    Out of Stock
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <a asp-controller="Product" asp-action="DetailProduct" asp-route-id="@product.Id" class="btn btn-block btn-primary">
+                                                    Add to Cart
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            //Check if there's a success Message
+            var successMessage = '@(TempData["SuccessMessage"] as string)';
+            if(successMessage){
+                bootbox.alert({
+                    message:successMessage
+                })
+            }
+        })
+    </script>
+}

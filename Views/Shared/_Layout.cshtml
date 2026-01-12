@@ -1,0 +1,290 @@
+﻿@inject Freshcery.Services.CartService CartService
+@{
+    var username = Context.Session.GetString("username");
+    string change = Context.Session.GetString("Switch");
+    var adminname = Context.Session.GetString("adminname");
+    var adminPosition = Context.Session.GetString("position");
+    var cartCount = 0;
+    if (Context.Session.GetString("UserId") == null)
+    {
+        cartCount = 0;
+    }
+    else
+    {
+        var userId = int.Parse(Context.Session.GetString("UserId"));
+        cartCount = CartService.CountItem(userId);
+    }
+
+}
+@if (change == "0")
+{
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@ViewData["Title"] - Freshcery</title>
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+
+        <link href="~/lib/fonts/sb-bistro/sb-bistro.css" rel="stylesheet" type="text/css">
+        <link href="~/lib/fonts/font-awesome/font-awesome.css" rel="stylesheet" type="text/css">
+
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/bootstrap/bootstrap.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/o2system-ui/o2system-ui.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/owl-carousel/owl-carousel.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/cloudzoom/cloudzoom.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/thumbelina/thumbelina.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/bootstrap-touchspin/bootstrap-touchspin.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/css/theme.css">
+        <link rel="icon" href="~/lib/img/logo/logo-white.png">
+
+    </head>
+    <body>
+        <div class="page-header">
+            <!--=============== Navbar ===============-->
+            <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-transparent" id="page-navigation">
+                <div class="container">
+                    <!-- Navbar Brand -->
+                    <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+                        <img src="~/lib/img/logo/logo.png" alt="logo">
+                    </a>
+
+                    <!-- Toggle Button -->
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarcollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarcollapse">
+                        <!-- Navbar Menu -->
+                        <ul class="navbar-nav ml-auto">
+                            <li class="nav-item">
+                                <a asp-controller="Home" asp-action="Shop" class="nav-link">Shop</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Home" asp-action="faq" class="nav-link ">FAQ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-controller="Home" asp-action="Change" class="nav-link ">Change</a>
+                            </li>
+                            @if (!string.IsNullOrEmpty(username))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="javascript:void(0)" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <div class="avatar-header"><img src="~/lib/img/logo/user.png"></div> @username
+                                    </a>
+                                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        <a class="dropdown-item" asp-controller="User" asp-action="transaction">Transactions History</a>
+                                        <a class="dropdown-item" asp-controller="User" asp-action="setting">Settings</a>
+                                        <a class="dropdown-item" asp-controller="User" asp-action="Logout">Logout</a>
+                                    </div>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Product" asp-action="Cart" class="nav-link" data-toggle="" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa fa-shopping-basket"></i> <span class="badge badge-primary">@cartCount</span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a asp-controller="Auth" asp-action="register" class="nav-link">Register</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Auth" asp-action="login" class="nav-link">Login</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        @RenderBody()
+        @section Scripts {
+            @{
+                await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            }
+        }
+        <footer>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-3">
+                        <h5>About</h5>
+                        <p>Welcome to Freshcery! Enjoy fresh produce, pantry staples, and household essentials delivered to your door. Browse, order, and save time with our easy-to-use website.</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Links</h5>
+                        <ul>
+                            <li>
+                                <a asp-controller="Home" asp-action="about">About</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Home" asp-action="contact">Contact Us</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Home" asp-action="faq">FAQ</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Home" asp-action="term">Terms</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <h5>Contact</h5>
+                        <ul>
+                            <li>
+                                <a href="tel:+85577703721"><i class="fa fa-phone"></i> 077703721</a>
+                            </li>
+                            <li>
+                                <a href="mailto:kosalpanharith123@gmail.com"><i class="fa fa-envelope"></i> kosalpanharith123@gmail.com</a>
+                            </li>
+                        </ul>
+
+                        <h5>Follow Us</h5>
+                        <ul class="social">
+                            <li>
+                                <a href="https://www.facebook.com/panharith.kosal/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0)" target="_blank"><i class="fab fa-instagram"></i></a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0)" target="_blank"><i class="fab fa-youtube"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p class="copyright">&copy 2025 Freshcery | Groceries Organic Store. All rights reserved.</p>
+        </footer>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+
+        <script type="text/javascript" src="~/lib/js/jquery.js"></script>
+        <script type="text/javascript" src="~/lib/js/jquery-migrate.js"></script>
+        <script type="text/javascript" src="~/lib/packages/bootstrap/libraries/popper.js"></script>
+        <script type="text/javascript" src="~/lib/packages/bootstrap/bootstrap.js"></script>
+        <script type="text/javascript" src="~/lib/packages/o2system-ui/o2system-ui.js"></script>
+        <script type="text/javascript" src="~/lib/packages/owl-carousel/owl-carousel.js"></script>
+        <script type="text/javascript" src="~/lib/packages/cloudzoom/cloudzoom.js"></script>
+        <script type="text/javascript" src="~/lib/packages/thumbelina/thumbelina.js"></script>
+        <script type="text/javascript" src="~/lib/packages/bootstrap-touchspin/bootstrap-touchspin.js"></script>
+        <script type="text/javascript" src="~/lib/js/theme.js"></script>
+        <script type="text/javascript" src="~/lib/js/bootbox.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootbox.js/6.0.4/bootbox.min.js"></script>
+    </body>
+        </html>
+
+}
+else
+{
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <title>Admin Panel</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+        <link href="~/lib/fonts/sb-bistro/sb-bistro.css" rel="stylesheet" type="text/css">
+        <link href="~/lib/fonts/font-awesome/font-awesome.css" rel="stylesheet" type="text/css">
+
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/bootstrap/bootstrap.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/o2system-ui/o2system-ui.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/owl-carousel/owl-carousel.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/cloudzoom/cloudzoom.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/thumbelina/thumbelina.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/packages/bootstrap-touchspin/bootstrap-touchspin.css">
+        <link rel="stylesheet" type="text/css" media="all" href="~/lib/styles/style.css" />
+        <link rel="stylesheet" href="~/lib/datatables/css/jquery.dataTables.css" />
+        <link rel="icon" href="~/lib/img/logo/logo-white.png">
+        <script src="~/lib/js/bootbox.min.js"></script>
+    </head>
+    <body>
+        <div id="wrapper">
+            <nav class="navbar header-top fixed-top navbar-expand-lg navbar-light background-primary">
+                <div class="container">
+                    <a class="navbar-brand" asp-controller="AdminHome" asp-action="Index"><img src="~/lib/img/logo/logo-white.png" alt="logo" class="img-fluid" style="width:5rem;"></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText" aria-controls="navbarText"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">Change</a>
+
+                    <div class="collapse navbar-collapse" id="navbarText">
+                        @if (adminname != null)
+                        {
+                            <ul class="navbar-nav side-nav background-secondary">
+                                <li class="nav-item">
+                                    <a class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF']) =='index.php'?'active' : '' ?>" style="margin-left: 20px;" asp-controller="AdminHome" asp-action="Index">
+                                        Home
+                                        <span class="sr-only">(current)</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF'])== 'admins.php'?'active' : ''?>" asp-controller="Admins" asp-action="Index" style="margin-left: 20px;">Admins</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF'])== 'show-categories.php'? 'active' : ''?>" asp-controller="Categories" asp-action="Index" style="margin-left: 20px;">Categories</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF']) == 'show-products.php' ? 'active' : ''; ?>" asp-controller="Products" asp-action="Index" style="margin-left: 20px;">Products</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF']) == 'show-orders.php' ? 'active' : ''; ?>" asp-controller="Orders" asp-action="Index" style="margin-left: 20px;">Orders</a>
+                                </li>
+
+                            </ul>
+                        }
+                        <ul class="navbar-nav ml-md-auto d-md-flex">
+                            @if (adminname == null)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Admins" asp-action="Login">
+                                        login
+                                        <span class="sr-only">(current)</span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link text-white dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        @adminname
+                                    </a>
+                                    <div class="dropdown-menu background-secondary" aria-labelledby="navbarDropdown">
+                                        <a class="dropdown-item text-white" asp-controller="Admins" asp-action="LogOut">Logout</a>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            @RenderBody()
+        </div>
+        <script type="text/javascript">
+
+        </script>
+        <script type="text/javascript" src="~/lib/js/jquery.js"></script>
+        <script type="text/javascript" src="~/lib/js/jquery-migrate.js"></script>
+        <script type="text/javascript" src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script type="text/javascript" src="~/lib/packages/bootstrap/libraries/popper.js"></script>
+        <script type="text/javascript" src="~/lib/packages/bootstrap/bootstrap.js"></script>
+        <script type="text/javascript" src="~/lib/packages/o2system-ui/o2system-ui.js"></script>
+        <script type="text/javascript" src="~/lib/packages/owl-carousel/owl-carousel.js"></script>
+        <script type="text/javascript" src="~/lib/packages/cloudzoom/cloudzoom.js"></script>
+        <script type="text/javascript" src="~/lib/packages/thumbelina/thumbelina.js"></script>
+        <script type="text/javascript" src="~/lib/packages/bootstrap-touchspin/bootstrap-touchspin.js"></script>
+        <script type="text/javascript" src="~/lib/js/theme.js"></script>
+        <script type="text/javascript" src="~/lib/datatables/js/jquery.dataTables.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootbox.js/6.0.4/bootbox.min.js"></script>
+    </body>
+    </html>
+}
+@await RenderSectionAsync("Scripts", required: false)

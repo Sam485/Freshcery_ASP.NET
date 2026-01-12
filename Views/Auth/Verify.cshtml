@@ -1,0 +1,58 @@
+﻿@{
+    ViewBag.title = "Verify Email";
+}
+<div id="page-content" class="page-content">
+    <div class="banner">
+        <div class="jumbotron jumbotron-bg text-center rounded-0" style="background-image: url('https://localhost:7077/lib/img/bg-header.jpg');">
+            <div class="container">
+                <h1 class="pt-5">
+                    Verify Your Email
+                </h1>
+                <p class="lead">
+                    We've sent a verification code to your email address.
+                </p>
+
+                <div class="card card-login mb-5">
+                    <div class="card-body">
+                        <form class="form-horizontal" method="POST">
+                            <!-- Display validation errors (if any) -->
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                        {
+                                            <li>@error.ErrorMessage</li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                            <div class="form-group row mt-3">
+                                <div class="col-md-12">
+                                    <input class="form-control" type="text" required placeholder="Verification Code" name="code">
+                                </div>
+                            </div>
+                            <div class="form-group row text-center mt-4">
+                                <div class="col-md-12">
+                                    <button type="submit" name="verify" class="btn btn-primary btn-block text-uppercase">Verify</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            var message = '@(TempData["Message"] as String)';
+            if(message !=null){
+                bootbox.alert({
+                    message: message,
+                })
+            }
+        })
+    </script>
+}

@@ -1,0 +1,33 @@
+﻿@model Category
+@{
+    ViewBag.title = "Update Admin";
+}
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-5 d-inline">Update Category</h5>
+                <form method="POST">
+                    <div class="form-outline mb-4 mt-4">
+                        <input type="hidden" name="id" asp-for="Id" id="nameInput" class="form-control" placeholder="name" />
+                    </div>
+                    <!-- Name input -->
+                    <div class="form-outline mb-4 mt-4">
+                        <input type="text" name="name" asp-for="Name" id="nameInput" class="form-control" placeholder="name" />
+                    </div>
+                    <!-- Icon input -->
+                    <div class="form-outline mb-4 mt-4">
+                        <input type="text" name="icon" asp-for="Icon" id="iconInput" class="form-control" placeholder="icon" />
+                    </div>
+                    <!-- Description input -->
+                    <div class="form-group">
+                        <label for="descriptionTextarea">Description</label>
+                        <textarea name="description" asp-for="Description" placeholder="description" class="form-control" id="descriptionTextarea" rows="3"></textarea>
+                    </div>
+                    <!-- Submit button -->
+                    <button type="submit" name="submit" class="btn btn-primary mb-4 text-center">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
